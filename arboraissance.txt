@@ -1,0 +1,107 @@
+dev-communication-app/
+├── backend/
+│   ├── rest-api/
+│   │   ├── src/
+│   │   │   ├── main/
+│   │   │   │   ├── java/
+│   │   │   │   │   └── com/
+│   │   │   │   │       └── devapp/
+│   │   │   │   │           ├── DevCommunicationApplication.java
+│   │   │   │   │           ├── config/
+│   │   │   │   │           │   └── DatabaseConfig.java
+│   │   │   │   │           ├── controller/
+│   │   │   │   │           │   ├── BugReportController.java
+│   │   │   │   │           │   ├── DeveloperController.java
+│   │   │   │   │           │   └── MessageController.java
+│   │   │   │   │           ├── model/
+│   │   │   │   │           │   ├── Developer.java
+│   │   │   │   │           │   ├── BugReport.java
+│   │   │   │   │           │   ├── Solution.java
+│   │   │   │   │           │   └── Message.java
+│   │   │   │   │           ├── repository/
+│   │   │   │   │           │   ├── BugReportRepository.java
+│   │   │   │   │           │   ├── DeveloperRepository.java
+│   │   │   │   │           │   └── MessageRepository.java
+│   │   │   │   │           └── service/
+│   │   │   │   │               ├── BugReportService.java
+│   │   │   │   │               └── MessageService.java
+│   │   │   │   └── resources/
+│   │   │   │       ├── application.properties
+│   │   │   │       └── data.sql
+│   │   │   └── pom.xml
+│   ├── rmi-server/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       └── java/
+│   │   │           └── com/
+│   │   │               └── devapp/
+│   │   │                   ├── rmi/
+│   │   │                   │   ├── DevCommunicationService.java
+│   │   │                   │   ├── DevCommunicationServiceImpl.java
+│   │   │                   │   └── RMIServer.java
+│   │   │                   └── model/
+│   │   │                       └── BugReport.java
+│   │   └── pom.xml
+│   └── corba-server/
+│       ├── src/
+│       │   ├── idl/
+│       │   │   └── DevCommunication.idl
+│       │   └── main/
+│       │       └── java/
+│       │           └── com/
+│       │               └── devapp/
+│       │                   ├── corba/
+│       │                   │   ├── BugReportService.java
+│       │                   │   ├── BugReportServiceImpl.java
+│       │                   │   └── CORBAServer.java
+│       │                   └── model/
+│       │                       └── BugReport.java
+│       └── pom.xml
+├── frontend-web/
+│   ├── index.html
+│   ├── login.html
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── login.css
+│   │   ├── bugs.css
+│   │   └── messages.css
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── api.js
+│   │   ├── bugs.js
+│   │   ├──login.js
+│   │   ├──profile.js
+│   │   ├──Developper.js
+│   │   ├── messages.js
+│   │   └── corba-client.js
+│   └── assets/
+│       ├── images/
+│       └── icons/
+├── frontend-desktop/
+│   ├── src/
+│   │   ├── main/
+│   │   │   └── java/
+│   │   │        └── com/
+│   │   │           └── devapp/
+│   │   │               ├── desktop/
+│   │   │               │   ├── DevCommunicationApp.java
+│   │   │               │   ├── controller/
+│   │   │               │   │   └── BugOverviewController.java
+│   │   │               │   │   └──LoginController.java
+│   │   │               │   │   └──RegisterController.java
+│   │   │               │   └── fxml/
+│   │   │               │       ├── RootLayout.fxml
+│   │   │               │       └── BugOverview.fxml
+│   │   │               └── model/
+│   │   │                    └── BugReport.java
+│   │   │                    └── Developper.java
+│   │	│                    └── Message.java
+│   │   │                    └── Solution.java                              
+│   │   └── resources/
+│   │       └── fxml/
+│   │           ├── BugOverview.fxml
+│   │           ├── Login.fxml
+│   │           ├── main.fxml
+│   │           ├── Register.fxml
+│   │           └── RootLayout.fxml
+│   └── pom.xml

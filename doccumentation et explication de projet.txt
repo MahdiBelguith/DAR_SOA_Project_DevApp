@@ -1,0 +1,234 @@
+c'est une application de communication entre entre des developpeur 
+en faite ils peux faire l'echange de leurs beugue et communiquer avec autre 
+developpeur .  
+nous avons implimenter la technologie de RMI , CORBA (pour faire la communication python ,java)
+et la technologie de REST avec une base de donner PostGreeSQL pour faire cet application  .
+c'est une application web et application desktop. 
+l'application desktop :
+pour avoire tout les bug qui sont partagé,
+généré un nouveau beug
+ou montionner q'un beug a été résolue;
+l'application web :
+affiche tout les beug partagé donnans un espace de communication entre les developpeur 
+pour faire les discussion selon le beug partager
+le test de déroulement de CORBA...
+
+jdk utilisé:
+ jdk8
+ 
+cesi l'arborbraissqnce de projet
+dev-communication-app/
+├── backend/
+│   ├── rest-api/
+│   │   ├── src/
+│   │   │   ├── main/
+│   │   │   │   ├── java/
+│   │   │   │   │   └── com/
+│   │   │   │   │       └── devapp/
+│   │   │   │   │           ├── DevCommunicationApplication.java
+│   │   │   │   │           ├── config/
+│   │   │   │   │           │   └── DatabaseConfig.java
+│   │   │   │   │           ├── controller/
+│   │   │   │   │           │   ├── BugReportController.java
+│   │   │   │   │           │   ├── DeveloperController.java
+│   │   │   │   │           │   └── MessageController.java
+│   │   │   │   │           ├── model/
+│   │   │   │   │           │   ├── Developer.java
+│   │   │   │   │           │   ├── BugReport.java
+│   │   │   │   │           │   ├── Solution.java
+│   │   │   │   │           │   └── Message.java
+│   │   │   │   │           ├── repository/
+│   │   │   │   │           │   ├── BugReportRepository.java
+│   │   │   │   │           │   ├── DeveloperRepository.java
+│   │   │   │   │           │   └── MessageRepository.java
+│   │   │   │   │           └── service/
+│   │   │   │   │               ├── BugReportService.java
+│   │   │   │   │               └── MessageService.java
+│   │   │   │   └── resources/
+│   │   │   │       ├── application.properties
+│   │   │   │       └── data.sql
+│   │   │   └── pom.xml
+│   ├── rmi-server/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       └── java/
+│   │   │           └── com/
+│   │   │               └── devapp/
+│   │   │                   ├── rmi/
+│   │   │                   │   ├── DevCommunicationService.java
+│   │   │                   │   ├── DevCommunicationServiceImpl.java
+│   │   │                   │   └── RMIServer.java
+│   │   │                   └── model/
+│   │   │                       └── BugReport.java
+│   │   └── pom.xml
+│   └── corba-server/
+│       ├── src/
+│       │   ├── idl/
+│       │   │   └── DevCommunication.idl
+│       │   └── main/
+│       │       └── java/
+│       │           └── com/
+│       │               └── devapp/
+│       │                   ├── corba/
+│       │                   │   ├── BugReportService.java
+│       │                   │   ├── BugReportServiceImpl.java
+│       │                   │   └── CORBAServer.java
+│       │                   └── model/
+│       │                       └── BugReport.java
+│       └── pom.xml
+├── frontend-web/
+│   ├── index.html
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── bugs.css
+│   │   └── messages.css
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── api.js
+│   │   ├── bugs.js
+│   │   ├── messages.js
+│   │   └── corba-client.js
+│   └── assets/
+│       ├── images/
+│       └── icons/
+├── frontend-desktop/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/
+│   │               └── devapp/
+│   │                   ├── desktop/
+│   │                   │   ├── DevCommunicationApp.java
+│   │                   │   ├── controller/
+│   │                   │   │   └── BugOverviewController.java
+│   │                   │   └── fxml/
+│   │                   │       ├── RootLayout.fxml
+│   │                   │       └── BugOverview.fxml
+│   │                   └── model/
+│   │                       └── BugReport.java
+│   └── pom.xml
+
+1. RMI (Remote Method Invocation)
+
+Rôle : communication distribuée Java-à-Java pour l’application desktop.
+
+Architecture
+
+Emplacement : backend/rmi-server/
+
+Port : 1099 (port par défaut du registre RMI)
+
+Client : application desktop JavaFX (frontend-desktop/)
+
+Fonctionnement
+Serveur (RMIServer.java) :
+
+Crée un registre RMI sur le port 1099
+
+Exporte BugReportServiceImpl en tant que UnicastRemoteObject
+
+L’enregistre sous le nom "BugReportService"
+
+Interface (BugReportService.java) :
+
+Étend java.rmi.Remote
+
+Toutes les méthodes lèvent RemoteException
+
+Gère : rapports de bugs, développeurs, messages, solutions, etc.
+
+Implémentation (BugReportServiceImpl.java) :
+
+Accède directement à PostgreSQL via JDBC
+
+Convertit les résultats SQL en objets Java (BugReport, Developer, etc.)
+
+Toutes les méthodes lèvent RemoteException
+
+Côté Client (Application Desktop) :
+
+ClientService.getBugsViaRMI() se connecte au registre
+
+Recherche "BugReportService"
+
+Appelle les méthodes comme si elles étaient locales (stubs RMI)
+
+Pourquoi utiliser RMI ?
+
+Communication purement Java
+
+Interface typée
+
+Mise en place simple pour des clients Java
+
+Sérialisation standard Java
+
+2. CORBA (Common Object Request Broker Architecture)
+
+Rôle : communication distribuée multi-langages (surtout Java ↔ Python).
+
+Architecture
+
+Emplacement : backend/corba-server/
+
+Port : 1050 (port ORB)
+
+Protocole : IIOP
+
+Clients : Java ou Python
+
+Fonctionnement
+Définition IDL (DevCommunication.idl) :
+
+Définit interfaces, structures, énumérations, exceptions
+
+Contrat indépendant du langage
+
+Génère des stubs Java et des stubs Python
+
+Serveur (CORBAServer.java) :
+
+Initialise l’ORB (Object Request Broker)
+
+Active la POA (Portable Object Adapter)
+
+Enregistre le service dans le NameService CORBA
+
+Expose BugReportService
+
+Implémentation (BugReportServiceImpl.java) :
+
+Étend BugReportServicePOA
+
+Convertit les résultats SQL en types IDL CORBA (BugReport, Developer, etc.)
+
+Mappe les types Java vers des structures/énumérations CORBA
+
+Clients :
+
+Java : utilise les stubs générés, se connecte via l’ORB, fait un narrowing de l’objet
+
+Python (corba_client.py) : utilise omniORB, résout le service via le NameService, appelle les méthodes
+
+Pourquoi utiliser CORBA ?
+
+Support multi-langages (Java, Python, C++, etc.)
+
+Standardisé par l’OMG
+
+Fonctionne entre plateformes et réseaux différents
+
+Rôle de REST dans ce projet
+Le REST API sert d’interface HTTP standard pour communiquer avec le backend depuis le frontend web (HTML/JavaScript) et d’autres clients HTTP.
+1. Architecture REST
+Localisation et technologie
+Emplacement : backend/rest-api/
+Framework : Spring Boot 2.7.18
+Port : 8080 (configuré dans application.properties)
+Client principal : Application web (frontend-web/)
+La nécessité de REST :
+Universalité : standard HTTP, accessible depuis n’importe quel client (navigateur, mobile, etc.)
+Simplicité : pas de compilation côté client (contrairement à RMI/CORBA)
+Compatibilité : fonctionne nativement avec JavaScript dans les navigateurs
+Stateless : chaque requête est indépendante, facilitant la scalabilité
+Standard du web : format JSON, verbes HTTP (GET, POST, PUT, DELETE)

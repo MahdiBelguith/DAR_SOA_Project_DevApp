@@ -1,0 +1,35 @@
+Les étpe d'execution de projet :
+
+//Activé le REST
+Ouvrez un terminal 
+cd backend/rest-api
+mvn clean install
+mvn spring-boot:run
+
+//Activé le Serveur-RMI
+Ouvrez un NOUVEAU terminal 
+cd backend/rmi-server
+mvn clean install
+mvn exec:java -Dexec.mainClass="com.devapp.rmi.RMIServer"
+
+//Activé le Serveur-CORBA
+Ouvrez un NOUVEAU terminal
+tnameserv -ORBInitialPort 1050
+Ouvrez un NOUVEAU terminal
+cd backend/corba-server
+mvn clean install
+mvn exec:java -Dexec.mainClass="com.devapp.corba.CORBAServer" -Dexec.args="-ORBInitialPort 1050 -ORBInitialHost localhost"
+
+
+//Execution de l'application desktop 
+Ouvrez un NOUVEAU terminal
+cd frontend-desktop
+mvn clean install
+mvn javafx:run
+
+//L'execution de l'application web
+//ouvrire le schéma vers l'application web 
+//cliquer sur login.html  ou index.html 
+//tu peux créer un compte pour accedez 
+NB!!:
+Il faut faire le backup de base de donner 
